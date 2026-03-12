@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Verification</title>
+</head>
+
+<body>
+
+<h2>Checking QR validity...</h2>
+
+<script>
+
+const FORM_LINK="https://docs.google.com/forms/d/e/1FAIpQLScJEJGvlvXgU49XJKMhgjmGBNkbOCIJ8DAxaOK5yZE6w97J5w/viewform"
+
+let params=new URLSearchParams(window.location.search)
+
+let token=parseInt(params.get("token"))
+
+let current=Math.floor(Date.now()/30000)
+
+if(token===current){
+
+window.location.href=FORM_LINK
+
+}else{
+
+document.body.innerHTML="<h1>QR Code Expired</h1><p>Please scan the new QR from the screen.</p>"
+
+}
+
+</script>
+
+</body>
+</html>

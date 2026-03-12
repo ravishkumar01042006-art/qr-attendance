@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dynamic Attendance QR</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+}
+
+#qrcode{
+margin:auto;
+width:256px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Scan QR for Attendance</h2>
+<p>QR refreshes every 30 seconds</p>
+
+<div id="qrcode"></div>
+
+<script>
+
+function generateQR(){
+
+let token = Math.floor(Date.now()/30000)
+
+let url = `verify.html?token=${token}`
+
+document.getElementById("qrcode").innerHTML=""
+
+new QRCode(document.getElementById("qrcode"),{
+text:url,
+width:256,
+height:256
+})
+
+}
+
+generateQR()
+
+setInterval(generateQR,30000)
+
+</script>
+
+</body>
+</html>
